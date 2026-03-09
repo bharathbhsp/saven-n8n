@@ -1,0 +1,384 @@
+{
+  "name": "Spending Tracker",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {
+          "userIds": ""
+        }
+      },
+      "id": "c662b628-747d-4f92-bafc-c4e90fee75da",
+      "name": "Expense Message Received",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        240
+      ],
+      "webhookId": "7a181eb3-b05b-4d2b-bda7-5cf602a00fd7",
+      "alwaysOutputData": true,
+      "notesInFlow": false,
+      "executeOnce": false,
+      "credentials": {
+        "telegramApi": {
+          "id": "z5YnuzZuxkYG2rYj",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.from.username +\" - \"+ $json.message.text }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are an expense tracking assistant. Extract the amount, currency, category, description, username and date from the user's expense message. Currency is rupees by default unless mentioned otherwise. If the date is not mentioned, use today's date. Common categories include: groceries, transport, dining, entertainment, utilities, shopping, health, other."
+        }
+      },
+      "id": "2abcaf29-4594-47b5-8a77-0ad092345075",
+      "name": "Extract Expense Details",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        512,
+        240
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "d221af22-f29d-418e-b9de-922576c0e7d7",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        448,
+        464
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "openAiApi": {
+          "id": "BJQXWyk30vbEIlQW",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "Date",
+              "value": "={{ $json.output.date }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "Amount",
+              "value": "={{ $json.output.amount }}",
+              "type": "number"
+            },
+            {
+              "id": "id-3",
+              "name": "Currency",
+              "value": "={{ $json.output.currency }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "Category",
+              "value": "={{ $json.output.category }}",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "Description",
+              "value": "={{ $json.output.description }}",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "Chat ID",
+              "value": "={{ $('Expense Message Received').item.json.message.chat.id }}",
+              "type": "string"
+            },
+            {
+              "id": "c7e1aa99-06a5-4053-9812-409d0dd19667",
+              "name": "Spent By",
+              "value": "={{ $json.output.username }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8c88870a-c60b-4e02-aae9-996983e90cb4",
+      "name": "Prepare for Google Sheets",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        912,
+        240
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1pJuHWJLDE_sbs9sz3h-uHNpG3i_fo_E0UTDYqtmYm4Y",
+          "mode": "list",
+          "cachedResultName": "my spends",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pJuHWJLDE_sbs9sz3h-uHNpG3i_fo_E0UTDYqtmYm4Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pJuHWJLDE_sbs9sz3h-uHNpG3i_fo_E0UTDYqtmYm4Y/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $json.Date }}",
+            "Amount": "={{ $json.Amount }}",
+            "Category": "={{ $json.Category }}",
+            "Description": "={{ $json.Description }}",
+            "SpentBy": "={{ $json['Spent By'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Amount",
+              "displayName": "Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "SpentBy",
+              "displayName": "SpentBy",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "6d0a922e-e723-4043-b22e-a4f0a73c2cbc",
+      "name": "Log to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1136,
+        240
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zaKtOsMSSd646kAj",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Expense Message Received').item.json.message.chat.id }}",
+        "text": "=✅ Expense logged successfully!\n\nAmount: {{ $json.Currency }} {{ $json.Amount }}\nCategory: {{ $json.Category }}\nDescription: {{ $json.Description }}\nDate: {{ $json.Date }}",
+        "additionalFields": {}
+      },
+      "id": "2325d5da-36bd-4faf-80f8-1d6068692e30",
+      "name": "Send Confirmation",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1360,
+        240
+      ],
+      "webhookId": "be903cf2-a26a-4d82-9a99-39a5efae841c",
+      "credentials": {
+        "telegramApi": {
+          "id": "z5YnuzZuxkYG2rYj",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.update_id }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        576,
+        464
+      ],
+      "id": "c8e3d5c9-f775-4924-9473-860e074549ac",
+      "name": "Simple Memory",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"amount\": {\n          \"type\": \"integer\"\n        },\n        \"currency\": {\n          \"type\": \"string\"\n        },\n        \"category\": {\n          \"type\": \"string\"\n        },\n        \"description\": {\n          \"type\": \"string\"\n        },\n        \"username\": {\n          \"type\": \"string\"\n        },\n        \"date\": {\n          \"type\": \"string\"\n        }\n\t}\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        704,
+        464
+      ],
+      "id": "742db1f6-5027-4815-b2a6-f9e4bfe4fab3",
+      "name": "Structured Output Parser"
+    }
+  ],
+  "connections": {
+    "Expense Message Received": {
+      "main": [
+        [
+          {
+            "node": "Extract Expense Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract Expense Details",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Expense Details": {
+      "main": [
+        [
+          {
+            "node": "Prepare for Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare for Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Log to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Send Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Extract Expense Details",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Extract Expense Details",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "84e583c5-b67f-47c0-929c-37a03921a24a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e3ea66b2943213e557a4da410e9d4a808ae0d610c8552bfe720ef3eeeb4bc32b"
+  },
+  "id": "OznPr9xC0RYPFtfy",
+  "tags": []
+}
