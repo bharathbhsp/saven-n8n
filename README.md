@@ -22,12 +22,12 @@ Supporting nodes: **OpenAI Chat Model** (e.g. gpt-4o-mini), **Simple Memory** (b
 ## Import in n8n
 
 1. Open n8n and go to **Workflows** → **Import from File** (or paste JSON).
-2. Select or paste the contents of `Spending Tracker.json`.
-3. Re-attach credentials in n8n for:
-   - **Telegram** (Trigger + Send Confirmation)
-   - **OpenAI**
-   - **Google Sheets**
-4. Update the **Google Sheets** node with your spreadsheet and sheet name if different.
+2. Select or paste the contents of `saven-n8n.json`.
+3. **Replace placeholders** – the workflow uses placeholders instead of real IDs. In n8n, open each node that shows a credential or resource error and:
+   - **Telegram** (Expense Message Received, Send Confirmation): select or create your Telegram credentials.
+   - **OpenAI** (OpenAI Chat Model): select or create your OpenAI API credentials.
+   - **Google Sheets** (Log to Google Sheets): select your Google account and choose your spreadsheet (or paste your Sheet document ID in the node).
+4. Save and activate the workflow. n8n will assign new webhook IDs when you activate the Telegram trigger.
 
 ## Requirements
 
@@ -37,21 +37,24 @@ Supporting nodes: **OpenAI Chat Model** (e.g. gpt-4o-mini), **Simple Memory** (b
 - Google account and OAuth2 credentials in n8n for Google Sheets.
 - A Google Sheet with columns: Date, Amount, Category, Description, SpentBy (or adjust the “Log to Google Sheets” node to match your sheet).
 
-## Sensitive information
+## Placeholders (sensitive info redacted)
 
-Before sharing or publishing this repo, be aware:
+The workflow JSON uses placeholders so it can be shared safely. After import, set your own values in n8n:
 
-| Item | Location | Note |
-|------|----------|------|
-| **Credential references** | `credentials` in nodes | n8n credential IDs (e.g. `telegramApi.id`, `openAiApi.id`, `googleSheetsOAuth2Api.id`). These are not the actual secrets but point to credentials in your n8n instance. Replace or re-select after import. |
-| **Google Sheet ID** | “Log to Google Sheets” node, `documentId` | Direct link to your spreadsheet. If the sheet is private, only people with access can open it; if public or shared, consider using a separate sheet for this repo or redacting the ID. |
-| **Pin data** | Removed from committed file | Sample execution data (e.g. Telegram user id, username, first name) has been removed from the JSON to avoid leaking personal data. |
+| Placeholder | Where | What to do |
+|-------------|--------|------------|
+| `YOUR_TELEGRAM_CREDENTIAL_ID` | Telegram trigger & Send Confirmation | In n8n, select your Telegram credentials (n8n ignores this ID on import and lets you re-pick). |
+| `YOUR_OPENAI_CREDENTIAL_ID` | OpenAI Chat Model | Select your OpenAI credentials in n8n. |
+| `YOUR_GOOGLE_SHEETS_CREDENTIAL_ID` | Log to Google Sheets | Select your Google Sheets OAuth2 credentials in n8n. |
+| `YOUR_GOOGLE_SHEET_DOCUMENT_ID` | Log to Google Sheets node | In the node, pick your spreadsheet from the list or paste your Sheet ID from the spreadsheet URL. |
+| `YOUR_TELEGRAM_TRIGGER_WEBHOOK_ID` / `YOUR_TELEGRAM_SEND_WEBHOOK_ID` | Telegram nodes | n8n assigns new webhook IDs when you save/activate; no need to edit. |
+| `WORKFLOW_ID_PLACEHOLDER`, `WORKFLOW_VERSION_ID_PLACEHOLDER`, `N8N_INSTANCE_ID_PLACEHOLDER` | Root `id`, `versionId`, `meta.instanceId` | Optional; n8n will replace these when you save the workflow. |
 
-Recommendation: keep this repo private or use a template copy without your real Sheet ID and credential references if you publish it.
+Pin data (sample Telegram user/message) has been removed from the file.
 
 ## File
 
-- `Spending Tracker.json` – workflow definition (pin data removed; re-add credentials and Sheet in n8n after import).
+- `saven-n8n.json` – workflow definition with placeholders; re-select credentials and Sheet in n8n after import.
 
 ## License
 

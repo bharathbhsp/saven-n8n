@@ -18,13 +18,13 @@
         224,
         240
       ],
-      "webhookId": "7a181eb3-b05b-4d2b-bda7-5cf602a00fd7",
+      "webhookId": "YOUR_TELEGRAM_TRIGGER_WEBHOOK_ID",
       "alwaysOutputData": true,
       "notesInFlow": false,
       "executeOnce": false,
       "credentials": {
         "telegramApi": {
-          "id": "z5YnuzZuxkYG2rYj",
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
           "name": "Telegram account"
         }
       }
@@ -72,7 +72,7 @@
       "alwaysOutputData": true,
       "credentials": {
         "openAiApi": {
-          "id": "BJQXWyk30vbEIlQW",
+          "id": "YOUR_OPENAI_CREDENTIAL_ID",
           "name": "n8n free OpenAI API credits"
         }
       }
@@ -142,17 +142,17 @@
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "1pJuHWJLDE_sbs9sz3h-uHNpG3i_fo_E0UTDYqtmYm4Y",
+          "value": "YOUR_GOOGLE_SHEET_DOCUMENT_ID",
           "mode": "list",
           "cachedResultName": "my spends",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pJuHWJLDE_sbs9sz3h-uHNpG3i_fo_E0UTDYqtmYm4Y/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_DOCUMENT_ID/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pJuHWJLDE_sbs9sz3h-uHNpG3i_fo_E0UTDYqtmYm4Y/edit#gid=0"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_DOCUMENT_ID/edit#gid=0"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -231,7 +231,7 @@
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "zaKtOsMSSd646kAj",
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
           "name": "Google Sheets account"
         }
       }
@@ -250,10 +250,10 @@
         1360,
         240
       ],
-      "webhookId": "be903cf2-a26a-4d82-9a99-39a5efae841c",
+      "webhookId": "YOUR_TELEGRAM_SEND_WEBHOOK_ID",
       "credentials": {
         "telegramApi": {
-          "id": "z5YnuzZuxkYG2rYj",
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
           "name": "Telegram account"
         }
       }
@@ -374,11 +374,11 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "84e583c5-b67f-47c0-929c-37a03921a24a",
+  "versionId": "WORKFLOW_VERSION_ID_PLACEHOLDER",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "e3ea66b2943213e557a4da410e9d4a808ae0d610c8552bfe720ef3eeeb4bc32b"
+    "instanceId": "N8N_INSTANCE_ID_PLACEHOLDER"
   },
-  "id": "OznPr9xC0RYPFtfy",
+  "id": "WORKFLOW_ID_PLACEHOLDER",
   "tags": []
 }
